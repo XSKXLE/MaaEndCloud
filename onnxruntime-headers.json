@@ -1,0 +1,36 @@
+{
+  "version": "1.29.0",
+  "source": "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.29.0/include/onnxruntime/core/session/",
+  "files": [
+    {
+      "name": "onnxruntime_cxx_api.h",
+      "bytes": 169698,
+      "sha256": "9c63ed5bf0427ddf1c10a99aca0beeec77318ce77d2ea6f7ae76d7d933660f67"
+    },
+    {
+      "name": "onnxruntime_cxx_inline.h",
+      "bytes": 157865,
+      "sha256": "c508dbb7d8203003a2584b8712118cb88e5b4ef1e1c7876a9974156fb7489301"
+    },
+    {
+      "name": "onnxruntime_c_api.h",
+      "bytes": 398209,
+      "sha256": "acc0cf4b3f28d39339c76770d76164bb7a0637dc89f5fde764b4017b632f6743"
+    },
+    {
+      "name": "onnxruntime_float16.h",
+      "bytes": 17991,
+      "sha256": "88b242845d25981633a0bbd1c148e273cf8bfb016ea3f57c4af41a06530f72b0"
+    },
+    {
+      "name": "onnxruntime_error_code.h",
+      "bytes": 2775,
+      "sha256": "5ce3b054e798eced8d14f5b86e98692fd33470463f96194ce0700a2d53dd8721"
+    },
+    {
+      "name": "onnxruntime_ep_c_api.h",
+      "bytes": 156950,
+      "sha256": "e6c986c9e98583f8113b2c6bc3864814883b806d501cf24da4d239c45753e235"
+    }
+  ]
+}

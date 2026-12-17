@@ -1,0 +1,14 @@
+/build/
+/outputs/
+/sources/
+/dependencies/
+/.pnpm-store/
+.DS_Store
+.env
+.env.*
+__pycache__/
+*.pyc
+*.log
+node_modules/
+webcloud-accounts.json
+webcloud-profile*/

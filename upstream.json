@@ -1,0 +1,40 @@
+{
+  "MaaEnd": {
+    "url": "https://github.com/MaaEnd/MaaEnd.git",
+    "tag": "v2.35.0",
+    "commit": "00cd200f786f907f2b54276212df2461a7a841ab",
+    "paths": [
+      ".agents",
+      "agent/cpp-algo",
+      "agent/go-service",
+      "assets",
+      "docs/zh_cn"
+    ],
+    "submodule": "agent/cpp-algo/MaaUtils"
+  },
+  "MaaFramework": {
+    "url": "https://github.com/MaaXYZ/MaaFramework.git",
+    "tag": "v5.15.0-beta.1",
+    "commit": "5f7c3d4fab3c75f83f75a951f0869da407b17623",
+    "paths": [
+      "include",
+      "source/MaaFramework/Controller",
+      "source/MaaFramework/Resource",
+      "source/MaaFramework/Vision",
+      "source/MaaMacOSControlUnit",
+      "source/MaaToolkit",
+      "source/include"
+    ],
+    "submodule": "source/MaaUtils"
+  },
+  "MXU": {
+    "url": "https://github.com/MistEO/MXU.git",
+    "tag": "v2.8.0",
+    "commit": "5e923e83b30a102fb78da35c30ee2e1559aea682",
+    "paths": [
+      "src",
+      "src-tauri",
+      "tests"
+    ]
+  }
+}

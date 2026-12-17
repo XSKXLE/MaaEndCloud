@@ -1,0 +1,8 @@
+{
+    "__YellowConfigmButtonType1IconHover": {
+        "template": [
+            "Common/Button/YellowConfirmButtonType1Hover.png",
+            "Common/Button/WebYellowConfirmHover.png"
+        ]
+    }
+}

@@ -1,0 +1,103 @@
+{
+    "__ScenePrivateLogin": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "__ScenePrivateLoginContinue"
+                ]
+            }
+        }
+    },
+    "InWorld": {
+        "recognition": "Or",
+        "any_of": [
+            "ProtosyncMenuButton",
+            "RegionalDevelopmentButton",
+            "WebCloudWorldMenuButton"
+        ]
+    },
+    "WebCloudWorldMenuButton": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    -200,
+                    0,
+                    200,
+                    200
+                ],
+                "template": [
+                    "SceneManager/WorldMenu.png"
+                ],
+                "green_mask": true
+            }
+        }
+    },
+    "__ScenePrivateMenuListLoadingEnterWorld": {
+        "next": [
+            "__ScenePrivateAnyEnterWorldSuccess",
+            "__ScenePrivateMenuListEnterWorld"
+        ]
+    },
+    "__ScenePrivateWorldEnterMenuList": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "RepeatUntilFoundAction",
+                "custom_action_param": {
+                    "custom_action": "AutoAltClickAction",
+                    "wait_nodes": [
+                        "__ScenePrivateAnyEnterMenuListSuccess"
+                    ],
+                    "interval_ms": 6000
+                },
+                "target_offset": [
+                    5,
+                    5,
+                    -10,
+                    -10
+                ]
+            }
+        }
+    },
+    "__ScenePrivateAnyExit": {
+        "recognition": {
+            "type": "Or",
+            "param": {
+                "any_of": [
+                    "CloseButtonType1",
+                    "__WebCloudCultivationPickerBack",
+                    "__ProtocolSpaceWebLeaveButton"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {}
+        },
+        "post_delay": 0,
+        "post_wait_freezes": 80
+    },
+    "__WebCloudCultivationPickerBack": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "GrowthChamberInSelectTarget",
+                    "GrowthChamberInSelectTarget1",
+                    "GrowthChamberBackButton"
+                ],
+                "box_index": 2
+            }
+        }
+    },
+    "__ScenePrivateWorldSpaceExit": {
+        "action": {
+            "type": "ClickKey",
+            "param": {
+                "key": 53
+            }
+        }
+    }
+}

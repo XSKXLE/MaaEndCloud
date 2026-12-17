@@ -1,0 +1,136 @@
+{
+    "preset": [
+        {
+            "name": "DailyFullCloudV1",
+            "label": "云终末地日常（开发验收）",
+            "description": "开发评审配置，13 项尚待实机验收。",
+            "task": [
+                {
+                    "name": "VisitFriends",
+                    "option": {
+                        "ProductionAssistControl": [
+                            "ProductionAssistControlNexus",
+                            "ProductionAssistMFGCabin",
+                            "ProductionAssistGrowthChamber"
+                        ]
+                    }
+                },
+                {
+                    "name": "DijiangRewards",
+                    "option": {
+                        "AutoStartExchange": "Yes",
+                        "StageTaskSetting": "No",
+                        "ClueStockLimit": "2",
+                        "AutoExtractSeed": "No",
+                        "ClueSetting": "Yes",
+                        "ClueSend": {
+                            "MaxClueSend": "0"
+                        },
+                        "SendCluesDirect": "No",
+                        "QuickGiveDuplicateClues": "No"
+                    }
+                },
+                {
+                    "name": "CreditShoppingN2",
+                    "option": {
+                        "CreditShoppingForce": "Refresh",
+                        "CreditShoppingReserve": {
+                            "ReserveCreditThreshold": "300"
+                        },
+                        "CreditShoppingPriority1": "Yes",
+                        "CreditShoppingPriority1Items": [
+                            "ArsenalTicket",
+                            "Oroberyl"
+                        ],
+                        "CreditShoppingPriority1DiscountValue": "Any",
+                        "CreditShoppingPriority2": "Yes",
+                        "CreditShoppingPriority2Items": [
+                            "ArsenalTicket",
+                            "Oroberyl",
+                            "TCreds",
+                            "ElementaryCognitiveCarrier",
+                            "ElementaryCombatRecord",
+                            "IntermediateCombatRecord",
+                            "ArmsInspector",
+                            "ArmsINSPKit",
+                            "CastDie",
+                            "HeavyCastDie",
+                            "Protodisk",
+                            "Protoset",
+                            "Protoprism",
+                            "Protohedron"
+                        ],
+                        "CreditShoppingPriority2DiscountValue": "-75%",
+                        "CreditShoppingPriority3": "No",
+                        "CreditShoppingClueSend": {
+                            "MaxClueSendWhenInsufficient": "0"
+                        },
+                        "CreditShoppingQuickGiveDuplicateClues": "No",
+                        "CreditShoppingPriority1AutoGetCredits": "No",
+                        "CreditShoppingPriority2AutoGetCredits": "No"
+                    }
+                },
+                {
+                    "name": "DeliveryJobs",
+                    "option": {
+                        "ValleyIV": "Yes",
+                        "Wuling": "Yes"
+                    }
+                },
+                {
+                    "name": "SellProduct"
+                },
+                {
+                    "name": "AutoStockpile",
+                    "option": {
+                        "AutoStockpileAllowDataUpload": "No"
+                    }
+                },
+                {
+                    "name": "AutoStockStaple"
+                },
+                {
+                    "name": "AutoSell"
+                },
+                {
+                    "name": "EnvironmentMonitoring"
+                },
+                {
+                    "name": "DailyRewards",
+                    "option": {
+                        "DailyEmailRewards": "Yes",
+                        "DailyEventRewards": "Yes",
+                        "DailyTaskRewards": "Yes",
+                        "DailyClaimDeliveryJobsRewards": "Yes",
+                        "DailyProtocolPassRewards": "Yes"
+                    }
+                },
+                {
+                    "name": "SeizeDeliveryJobs"
+                },
+                {
+                    "name": "ProtocolSpace",
+                    "option": {
+                        "ProtocolSpaceUseSpMedication": "EndTask",
+                        "ProtocolSpaceFailedCount": "ProtocolSpaceFailedCount1"
+                    }
+                },
+                {
+                    "name": "AutoCollect",
+                    "option": {
+                        "AutoCollectValleyIVRareRoutes": [
+                            "Route4",
+                            "Route5"
+                        ],
+                        "AutoCollectWulingRareRoutes": [
+                            "Route1",
+                            "Route2",
+                            "Route3"
+                        ]
+                    }
+                }
+            ],
+            "pretask": []
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+{
+  "zh-CN": {
+    "closeGame": "关闭游戏",
+    "closeError": "无法运行网页游戏关闭程序。"
+  },
+  "zh-TW": {
+    "closeGame": "關閉遊戲",
+    "closeError": "無法執行網頁遊戲關閉程式。"
+  },
+  "en-US": {
+    "closeGame": "Close Game",
+    "closeError": "Could not run the web game shutdown command."
+  },
+  "ja-JP": {
+    "closeGame": "ゲームを終了",
+    "closeError": "Web ゲームを終了するコマンドを実行できませんでした。"
+  },
+  "ko-KR": {
+    "closeGame": "게임 종료",
+    "closeError": "웹 게임 종료 명령을 실행할 수 없습니다."
+  }
+}

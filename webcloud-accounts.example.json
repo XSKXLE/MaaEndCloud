@@ -1,0 +1,11 @@
+{
+  "active": "self",
+  "accounts": {
+    "self": {
+      "name": "本人",
+      "session": "maa-webcloud-self",
+      "profile": "build/webcloud-profile-testing-self",
+      "instance": "REPLACE_WITH_MXU_INSTANCE_ID"
+    }
+  }
+}

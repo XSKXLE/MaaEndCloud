@@ -1,0 +1,679 @@
+{
+    "ProtocolSpacePopupSanityLowUseSpMedication": {
+        "next": [
+            "ProtocolSpaceMedicationBatchPrepare"
+        ]
+    },
+    "ProtocolSpaceMedicationBatchPrepare": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0,
+        "desc": "协议空间补充理智：打开药剂窗口并指定本次消耗来源",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "__AutoUseSpMedicationAddButtonRecognition"
+                ],
+                "box_index": 0
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "anchor": {
+            "ProtocolSpaceMedicationBatchDecision": "ProtocolSpaceMedicationBatchPrepareCheck"
+        },
+        "next": [
+            "ProtocolSpaceMedicationBatchReset"
+        ]
+    },
+    "ProtocolSpaceRewardClaimSuccessSanityLowUseSpMedication": {
+        "next": [
+            "ProtocolSpaceMedicationBatchRetry"
+        ]
+    },
+    "ProtocolSpaceMedicationBatchRetry": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0,
+        "desc": "协议空间补充理智：打开药剂窗口并指定本次消耗来源",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "__AutoUseSpMedicationAddButtonRecognition"
+                ],
+                "box_index": 0
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "anchor": {
+            "ProtocolSpaceMedicationBatchDecision": "ProtocolSpaceMedicationBatchRetryCheck"
+        },
+        "next": [
+            "ProtocolSpaceMedicationBatchReset"
+        ]
+    },
+    "ProtocolSpaceMedicationBatchReset": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0,
+        "desc": "药卡行静止后清除本批追加选择计数，避免把窗口动画中的画面当成无药",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "AutoUseSpMedicationDialogText"
+                ],
+                "box_index": 0
+            }
+        },
+        "pre_wait_freezes": {
+            "time": 200,
+            "target": [
+                360,
+                335,
+                640,
+                140
+            ],
+            "timeout": 1500
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "ClearHitCount",
+                "custom_action_param": {
+                    "nodes": [
+                        "ProtocolSpaceMedicationBatchAddDose"
+                    ],
+                    "strict": true
+                }
+            }
+        },
+        "next": [
+            "ProtocolSpaceMedicationBatchSelectFirst",
+            "__AutoUseSpMedicationInQuickNoUseClose"
+        ]
+    },
+    "ProtocolSpaceMedicationBatchSelectFirst": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0,
+        "desc": "选择一份符合时限条件的药剂，先读取预览总理智",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "AutoUseSpMedicationDialogText",
+                    "ProtocolSpaceMedicationExpiringDose"
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_wait_freezes": {
+            "time": 200,
+            "target": [
+                750,
+                246,
+                175,
+                57
+            ]
+        },
+        "next": [
+            "[Anchor]ProtocolSpaceMedicationBatchDecision"
+        ]
+    },
+    "ProtocolSpaceMedicationBatchPrepareCheck": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0,
+        "desc": "预览达到本次消耗才确认；等待有效识别，超时则停止本次任务",
+        "next": [
+            "ProtocolSpaceMedicationBatchPrepareEnough",
+            "ProtocolSpaceMedicationBatchPrepareNeedMore"
+        ]
+    },
+    "ProtocolSpaceMedicationBatchPrepareEnough": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0,
+        "desc": "本次所选药剂已足够，转到唯一确认动作",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "AutoUseSpMedicationDialogText",
+                    {
+                        "recognition": {
+                            "type": "Custom",
+                            "param": {
+                                "custom_recognition": "ExpressionRecognition",
+                                "custom_recognition_param": {
+                                    "expression": "{ProtocolSpaceMedicationPrepareCostOCR}>0 && {ProtocolSpaceMedicationProjectedSanityOCR}>={ProtocolSpaceMedicationPrepareCostOCR}"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "box_index": 0
+            }
+        },
+        "next": [
+            "__AutoUseSpMedicationUseEmergencySpBooster"
+        ]
+    },
+    "ProtocolSpaceMedicationBatchPrepareNeedMore": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0,
+        "desc": "已确认预览仍不足，才允许追加选择药剂",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "AutoUseSpMedicationDialogText",
+                    {
+                        "recognition": {
+                            "type": "Custom",
+                            "param": {
+                                "custom_recognition": "ExpressionRecognition",
+                                "custom_recognition_param": {
+                                    "expression": "{ProtocolSpaceMedicationPrepareCostOCR}>0 && {ProtocolSpaceMedicationProjectedSanityOCR}<{ProtocolSpaceMedicationPrepareCostOCR}"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "box_index": 0
+            }
+        },
+        "next": [
+            "ProtocolSpaceMedicationStackFullySelected",
+            "ProtocolSpaceMedicationBatchAddDose",
+            "__AutoUseSpMedicationInQuickNoUseClose"
+        ]
+    },
+    "ProtocolSpaceMedicationBatchRetryCheck": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0,
+        "desc": "预览达到本次消耗才确认；等待有效识别，超时则停止本次任务",
+        "next": [
+            "ProtocolSpaceMedicationBatchRetryEnough",
+            "ProtocolSpaceMedicationBatchRetryNeedMore"
+        ]
+    },
+    "ProtocolSpaceMedicationBatchRetryEnough": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0,
+        "desc": "本次所选药剂已足够，转到唯一确认动作",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "AutoUseSpMedicationDialogText",
+                    {
+                        "recognition": {
+                            "type": "Custom",
+                            "param": {
+                                "custom_recognition": "ExpressionRecognition",
+                                "custom_recognition_param": {
+                                    "expression": "{ProtocolSpaceMedicationRetryCostOCR}>0 && {ProtocolSpaceMedicationProjectedSanityOCR}>={ProtocolSpaceMedicationRetryCostOCR}"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "box_index": 0
+            }
+        },
+        "next": [
+            "__AutoUseSpMedicationUseEmergencySpBooster"
+        ]
+    },
+    "ProtocolSpaceMedicationBatchRetryNeedMore": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0,
+        "desc": "已确认预览仍不足，才允许追加选择药剂",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "AutoUseSpMedicationDialogText",
+                    {
+                        "recognition": {
+                            "type": "Custom",
+                            "param": {
+                                "custom_recognition": "ExpressionRecognition",
+                                "custom_recognition_param": {
+                                    "expression": "{ProtocolSpaceMedicationRetryCostOCR}>0 && {ProtocolSpaceMedicationProjectedSanityOCR}<{ProtocolSpaceMedicationRetryCostOCR}"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "box_index": 0
+            }
+        },
+        "next": [
+            "ProtocolSpaceMedicationStackFullySelected",
+            "ProtocolSpaceMedicationBatchAddDose",
+            "__AutoUseSpMedicationInQuickNoUseClose"
+        ]
+    },
+    "ProtocolSpaceMedicationBatchAddDose": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0,
+        "desc": "预览已高于当前理智且仍不足时，沿本批首选药的位置追加；每次后重新读取预览",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "AutoUseSpMedicationDialogText",
+                    {
+                        "recognition": {
+                            "type": "Custom",
+                            "param": {
+                                "custom_recognition": "ExpressionRecognition",
+                                "custom_recognition_param": {
+                                    "expression": "{ProtocolSpaceMedicationProjectedSanityOCR}>{ProtocolSpaceMedicationCurrentSanityOCR}"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "box_index": 0
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": "ProtocolSpaceMedicationBatchSelectFirst"
+            }
+        },
+        "max_hit": 7,
+        "post_wait_freezes": {
+            "time": 200,
+            "target": [
+                750,
+                246,
+                175,
+                57
+            ]
+        },
+        "next": [
+            "[Anchor]ProtocolSpaceMedicationBatchDecision"
+        ]
+    },
+    "ProtocolSpaceMedicationProjectedSanityOCR": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0,
+        "desc": "恢复理智窗口右侧预览总值与容量，数值解析只取斜杠前的预览总值",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    750,
+                    246,
+                    175,
+                    57
+                ],
+                "expected": [
+                    // @i18n-skip
+                    "^\\d+\\s*/\\s*\\d+$"
+                ],
+                "only_rec": true
+            }
+        }
+    },
+    "ProtocolSpaceMedicationPrepareCostOCR": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0,
+        "desc": "以协议空间消耗文案校验对应的数字区域",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "roi": [
+                                    890,
+                                    641,
+                                    102,
+                                    36
+                                ],
+                                "expected": [
+                                    "领取奖励消耗"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "roi": [
+                                    990,
+                                    642,
+                                    43,
+                                    35
+                                ],
+                                "expected": [
+                                    // @i18n-skip
+                                    "^\\d+$"
+                                ],
+                                "only_rec": true
+                            }
+                        }
+                    }
+                ],
+                "box_index": 1
+            }
+        }
+    },
+    "ProtocolSpaceMedicationRetryCostOCR": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0,
+        "desc": "以协议空间消耗文案校验对应的数字区域",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "roi": [
+                                    408,
+                                    573,
+                                    105,
+                                    28
+                                ],
+                                "expected": [
+                                    "再次挑战消耗"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "roi": [
+                                    507,
+                                    573,
+                                    34,
+                                    28
+                                ],
+                                "expected": [
+                                    // @i18n-skip
+                                    "^\\d+$"
+                                ],
+                                "only_rec": true
+                            }
+                        }
+                    }
+                ],
+                "box_index": 1
+            }
+        }
+    },
+    "ProtocolSpaceRewardClaimRestoreSanityUseMedication": {
+        "next": [
+            "ProtocolSpaceMedicationBatchClaim"
+        ]
+    },
+    "ProtocolSpaceMedicationBatchClaim": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0,
+        "desc": "协议空间补充理智：打开药剂窗口并指定本次消耗来源",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "__AutoUseSpMedicationAddButtonRecognition"
+                ],
+                "box_index": 0
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "anchor": {
+            "ProtocolSpaceMedicationBatchDecision": "ProtocolSpaceMedicationBatchClaimCheck"
+        },
+        "next": [
+            "ProtocolSpaceMedicationBatchReset"
+        ]
+    },
+    "ProtocolSpaceMedicationBatchClaimCheck": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0,
+        "desc": "预览达到本次消耗才确认；等待有效识别，超时则停止本次任务",
+        "next": [
+            "ProtocolSpaceMedicationBatchClaimEnough",
+            "ProtocolSpaceMedicationBatchClaimNeedMore"
+        ]
+    },
+    "ProtocolSpaceMedicationBatchClaimEnough": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0,
+        "desc": "本次所选药剂已足够，转到唯一确认动作",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "AutoUseSpMedicationDialogText",
+                    {
+                        "recognition": {
+                            "type": "Custom",
+                            "param": {
+                                "custom_recognition": "ExpressionRecognition",
+                                "custom_recognition_param": {
+                                    "expression": "{ProtocolSpaceMedicationClaimCostOCR}>0 && {ProtocolSpaceMedicationProjectedSanityOCR}>={ProtocolSpaceMedicationClaimCostOCR}"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "box_index": 0
+            }
+        },
+        "next": [
+            "__AutoUseSpMedicationUseEmergencySpBooster"
+        ]
+    },
+    "ProtocolSpaceMedicationBatchClaimNeedMore": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0,
+        "desc": "已确认预览仍不足，才允许追加选择药剂",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "AutoUseSpMedicationDialogText",
+                    {
+                        "recognition": {
+                            "type": "Custom",
+                            "param": {
+                                "custom_recognition": "ExpressionRecognition",
+                                "custom_recognition_param": {
+                                    "expression": "{ProtocolSpaceMedicationClaimCostOCR}>0 && {ProtocolSpaceMedicationProjectedSanityOCR}<{ProtocolSpaceMedicationClaimCostOCR}"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "box_index": 0
+            }
+        },
+        "next": [
+            "ProtocolSpaceMedicationStackFullySelected",
+            "ProtocolSpaceMedicationBatchAddDose",
+            "__AutoUseSpMedicationInQuickNoUseClose"
+        ]
+    },
+    "ProtocolSpaceMedicationClaimCostOCR": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0,
+        "desc": "以协议空间消耗文案校验对应的数字区域",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "roi": [
+                                    512,
+                                    536,
+                                    126,
+                                    28
+                                ],
+                                "expected": [
+                                    "领取奖励累计消耗"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "roi": [
+                                    746,
+                                    537,
+                                    35,
+                                    26
+                                ],
+                                "expected": [
+                                    // @i18n-skip
+                                    "^\\d+$"
+                                ],
+                                "only_rec": true
+                            }
+                        }
+                    }
+                ],
+                "box_index": 1
+            }
+        }
+    },
+    "ProtocolSpaceMedicationCurrentSanityOCR": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0,
+        "desc": "恢复理智窗口左侧当前值与容量，用来确认已经选入至少一份药剂",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    548,
+                    246,
+                    148,
+                    57
+                ],
+                "expected": [
+                    // @i18n-skip
+                    "^\\d+\\s*/\\s*\\d+$"
+                ],
+                "only_rec": true
+            }
+        }
+    },
+    "__AutoUseSpMedicationOCRRecognitionEmergencySanityBoosterRemainingTime": {
+        "roi": "__AutoUseSpMedicationFindEmergencySanityBooster",
+        "roi_offset": [12, -1, -53, -76]
+    },
+    "ProtocolSpaceMedicationExpiringDose": {
+        "desc": "沿用原版药剂、颜色与时限识别链，点击位置仍取原版药品主体",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "__AutoUseSpMedicationFindEmergencySanityBooster",
+                    "__AutoUseSpMedicationFindDeadlineEmergencySanityBooster"
+                ],
+                "box_index": 0
+            }
+        },
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0
+    },
+    "ProtocolSpaceMedicationStackFullySelected": {
+        "desc": "预览仍不足且本批药剂已经全部选中，关闭预览并回到当前阶段的无可用药剂分支",
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "ExpressionRecognition",
+                "custom_recognition_param": {
+                    "expression": "{ProtocolSpaceMedicationProjectedSanityOCR}>{ProtocolSpaceMedicationCurrentSanityOCR} && {ProtocolSpaceMedicationSelectedCount}=={ProtocolSpaceMedicationOwnedCount}"
+                }
+            }
+        },
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "__AutoUseSpMedicationInQuickNoUseClose"
+        ]
+    },
+    "ProtocolSpaceMedicationSelectedCount": {
+        "desc": "首选药卡右上角的已选数量",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": "ProtocolSpaceMedicationBatchSelectFirst",
+                "roi_offset": [
+                    52,
+                    -2,
+                    -70,
+                    -79
+                ],
+                "expected": [
+                    "^[1-9][0-9]*$"
+                ],
+                "only_rec": true
+            }
+        }
+    },
+    "ProtocolSpaceMedicationOwnedCount": {
+        "desc": "同一张药卡下方的库存数量",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": "ProtocolSpaceMedicationBatchSelectFirst",
+                "roi_offset": [
+                    41,
+                    98,
+                    -46,
+                    -74
+                ],
+                "expected": [
+                    "^[1-9][0-9]*$"
+                ],
+                "only_rec": true
+            }
+        }
+    }
+}

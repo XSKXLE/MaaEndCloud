@@ -1,0 +1,10 @@
+{
+    "__ScenePrivateWorldEnterMenuList": {
+        "action": {
+            "type": "ClickKey",
+            "param": {
+                "key": 53
+            }
+        }
+    }
+}

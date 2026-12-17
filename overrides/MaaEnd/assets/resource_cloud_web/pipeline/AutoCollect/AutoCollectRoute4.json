@@ -1,0 +1,65 @@
+{
+    "AutoCollectRoute4Goto": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "MapNavigateAction",
+                "custom_action_param": {
+                    "path": [
+                        {
+                            "action": "ZONE",
+                            "zone_id": "ValleyIV_Base"
+                        },
+                        {
+                            "action": "NAVMESH",
+                            "target": [
+                                714.55,
+                                378.19
+                            ]
+                        },
+                        [
+                            714.55,
+                            378.19,
+                            "COLLECT"
+                        ],
+                        [
+                            714.25,
+                            380.64,
+                            "COLLECT"
+                        ],
+                        [
+                            712.15,
+                            381.69,
+                            "COLLECT"
+                        ],
+                        [
+                            710.11,
+                            383.43,
+                            "COLLECT"
+                        ],
+                        [
+                            708.91,
+                            379.86,
+                            "COLLECT"
+                        ],
+                        [
+                            707.37,
+                            377.78,
+                            "COLLECT"
+                        ],
+                        [
+                            708.95,
+                            375.31,
+                            "COLLECT"
+                        ],
+                        [
+                            712.72,
+                            372.98,
+                            "COLLECT"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

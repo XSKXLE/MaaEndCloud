@@ -1,0 +1,214 @@
+{
+    "ProtocolSpaceLevelChoose": {
+        "post_delay": 500
+    },
+    "ProtocolSpaceTouchExitNotFound": {
+        "custom_action_param": {
+            "delta": 90,
+            "reposition_after_sweep": true
+        }
+    },
+    "ProtocolSpaceNormalPrepareChooseRewardClose": {
+        "next": [
+            "ProtocolSpacePrepareLock",
+            "ProtocolSpaceEnterSpacePrepare"
+        ]
+    },
+    "__ProtocolSpaceWebRechallengeButton": {
+        "desc": "协议空间获得奖励页，识别完整的重新挑战按钮文字",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "ProtocolSpaceRewardClaimSuccess",
+                    {
+                        "recognition": "OCR",
+                        "roi": [
+                            400,
+                            600,
+                            150,
+                            45
+                        ],
+                        "expected": [
+                            "重新挑战"
+                        ]
+                    }
+                ],
+                "box_index": 1
+            }
+        },
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0
+    },
+    "__ProtocolSpaceWebLeaveButton": {
+        "desc": "协议空间获得奖励页，识别完整的离开按钮文字",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "ProtocolSpaceRewardClaimSuccess",
+                    {
+                        "recognition": "OCR",
+                        "roi": [
+                            780,
+                            600,
+                            100,
+                            45
+                        ],
+                        "expected": [
+                            "离开"
+                        ]
+                    }
+                ],
+                "box_index": 1
+            }
+        },
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0
+    },
+    "ProtocolSpaceRewardClaimSuccessContinue": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "__ProtocolSpaceWebRechallengeButton"
+                ]
+            }
+        },
+        "pre_delay": 0,
+        "post_delay": 0
+    },
+    "ProtocolSpaceRewardClaimSuccessContinueAfterMedication": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "__ProtocolSpaceWebRechallengeButton"
+                ]
+            }
+        },
+        "pre_delay": 0,
+        "post_delay": 0
+    },
+    "ProtocolSpaceRewardClaimSuccessFinish": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "__ProtocolSpaceWebLeaveButton"
+                ]
+            }
+        },
+        "pre_delay": 0,
+        "post_delay": 0
+    },
+    "SupplyPlanRewardClaimLeave": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "__ProtocolSpaceWebLeaveButton"
+                ]
+            }
+        }
+    },
+    "ProtocolSpaceRewardClaimSuccessSanityLowFinish": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "__ProtocolSpaceWebLeaveButton"
+                ],
+                "box_index": 0
+            }
+        }
+    },
+    "ProtocolSpaceEnterSpaceMove1": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0
+    },
+    "ProtocolSpaceEnterSpaceMove2": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0
+    },
+    "ProtocolSpaceEnterSpaceMove3": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0
+    },
+    "ProtocolSpaceEnterSpaceMove4": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0
+    },
+    "ProtocolSpaceEnterSpaceMove5": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0
+    },
+    "ProtocolSpaceEnterSpaceMove6": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0
+    },
+    "ProtocolSpaceEnterSpaceMove7": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0
+    },
+    "ProtocolSpaceEnterSpaceMove8": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0
+    },
+    "__ProtocolSpaceWebCancelUnclaimedExit": {
+        "desc": "寻找领奖点时，取消会放弃本场奖励的撤离提示",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "GrayCancelButton",
+                    {
+                        "recognition": "OCR",
+                        "roi": [
+                            490,
+                            307,
+                            304,
+                            58
+                        ],
+                        "expected": [
+                            "协议空间奖励尚未领取",
+                            "協議空間獎勵尚未領取"
+                        ]
+                    }
+                ],
+                "box_index": 0
+            }
+        },
+        "action": "Click",
+        "pre_delay": 0,
+        "post_delay": 0
+    },
+    "ProtocolSpaceFightStartSuccess": {
+        "next": [
+            "[JumpBack]__ProtocolSpaceWebCancelUnclaimedExit",
+            "ProtocolSpaceTouchExitTouch",
+            "ProtocolSpaceOperationFailed",
+            "[JumpBack]AutoFight",
+            "[JumpBack]ProtocolSpaceTouchExitMoveToTarget",
+            "[JumpBack]ProtocolSpaceTouchExitNotFound"
+        ]
+    },
+    "ProtocolSpaceTouchExitRetry": {
+        "next": [
+            "[JumpBack]__ProtocolSpaceWebCancelUnclaimedExit",
+            "ProtocolSpaceTouchExitTouchRetry",
+            "[JumpBack]ProtocolSpaceTouchExitMoveToTarget",
+            "[JumpBack]ProtocolSpaceTouchExitNotFound"
+        ]
+    }
+}

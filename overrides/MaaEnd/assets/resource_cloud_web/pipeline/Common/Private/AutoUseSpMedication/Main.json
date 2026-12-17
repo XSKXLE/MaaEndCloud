@@ -1,0 +1,68 @@
+{
+    "__AutoUseSpMedicationUseEmergencySpBooster": {
+        "next": [
+            "__AutoUseSpMedicationWebRewardClose"
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0,
+        "post_wait_freezes": 0
+    },
+    "__AutoUseSpMedicationWebRewardClose": {
+        "desc": "识别药剂恢复的理智卡片和居中关闭按钮，只关闭药剂奖励弹层",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": "OCR",
+                        "roi": [
+                            590,
+                            400,
+                            100,
+                            40
+                        ],
+                        "expected": [
+                            "理智"
+                        ]
+                    },
+                    "CloseRewardsButton"
+                ],
+                "box_index": 1
+            }
+        },
+        "pre_wait_freezes": 100,
+        "pre_delay": 0,
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 0,
+        "rate_limit": 0,
+        "next": [
+            "__AutoUseSpMedicationWebRewardGone"
+        ]
+    },
+    "__AutoUseSpMedicationWebRewardGone": {
+        "desc": "确认理智奖励弹层消失后，再复用药剂窗口关闭检查与调用方锚点",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "__AutoUseSpMedicationWebRewardClose"
+                ]
+            }
+        },
+        "inverse": true,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0,
+        "next": [
+            "__AutoUseSpMedicationUseEmergencySpBoosterFinish"
+        ]
+    },
+    "__AutoUseSpMedicationUseEmergencySpBoosterFinish": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 0
+    }
+}

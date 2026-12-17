@@ -1,0 +1,25 @@
+{
+    "CraftingCloseProductPopup": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "CloseRewardsButton"
+                ]
+            }
+        }
+    },
+    "DailyTaskClaimActivityRewards": {
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    -15,
+                    15,
+                    0,
+                    0
+                ]
+            }
+        }
+    }
+}
